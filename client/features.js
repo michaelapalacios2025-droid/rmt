@@ -210,8 +210,14 @@
   }
 
   function renameCommand() {
+    // The bundle's nav label is the source fix; this is a belt-and-braces
+    // sweep for any stale copy (visible text or aria-label) still reading
+    // plain "Command".
     var btns = document.querySelectorAll("button");
     for (var i = 0; i < btns.length; i++) {
+      if (btns[i].getAttribute("aria-label") === "Command") {
+        btns[i].setAttribute("aria-label", "Command Center");
+      }
       var walker = document.createTreeWalker(btns[i], NodeFilter.SHOW_TEXT);
       var n;
       while ((n = walker.nextNode())) {
