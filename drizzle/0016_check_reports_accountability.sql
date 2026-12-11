@@ -1,0 +1,21 @@
+CREATE TABLE `check_reports` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`gym_id` integer NOT NULL,
+	`report_id` integer NOT NULL,
+	`check_id` integer NOT NULL,
+	`task_label` text NOT NULL,
+	`task_date` text NOT NULL,
+	`task_shift` text DEFAULT 'closer' NOT NULL,
+	`marked_done_by` text DEFAULT '' NOT NULL,
+	`marked_done_at` integer,
+	`reported_by` text DEFAULT '' NOT NULL,
+	`comment` text DEFAULT '' NOT NULL,
+	`photo_blob_key` text,
+	`status` text DEFAULT 'open' NOT NULL,
+	`resolved_by` text DEFAULT '' NOT NULL,
+	`resolved_at` integer,
+	`created_at` integer NOT NULL,
+	FOREIGN KEY (`gym_id`) REFERENCES `gyms`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`report_id`) REFERENCES `reports`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`check_id`) REFERENCES `report_checks`(`id`) ON UPDATE no action ON DELETE no action
+);

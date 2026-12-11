@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RMT — Real Management Training</title>
+<meta name="description" content="One platform for the front of house and the back of house — with three experience levels, so every person on your team can actually use it.">
+<style>
+  :root{
+    --bg:#0e0f13; --surface:#17181c; --surface2:#1f2126; --text:#f4f4f6; --dim:#a7abb6;
+    --border:rgba(255,255,255,.12); --accent:#e63329; --green:#22a355; --amber:#d97706;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:400 17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background-image:radial-gradient(ellipse 70% 30% at 10% 0%,rgba(230,51,41,.14),transparent 70%),
+                     radial-gradient(ellipse 55% 24% at 95% 10%,rgba(230,51,41,.08),transparent 70%);}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+  header{padding:64px 0 8px;text-align:center}
+  .brand{font-weight:800;font-size:15px;letter-spacing:3px;color:var(--accent)}
+  .brand small{display:block;letter-spacing:1.6px;color:var(--dim);font-weight:600;font-size:11px;margin-top:4px}
+  h1{font-size:42px;line-height:1.15;margin:22px auto 14px;max-width:720px}
+  .sub{color:var(--dim);font-size:19px;max-width:640px;margin:0 auto}
+  .cta{margin:28px 0 8px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 24px;border-radius:99px;font-weight:700;font-size:16px;
+    text-decoration:none;border:1px solid var(--border);color:var(--text);background:var(--surface)}
+  .btn:hover{background:var(--surface2)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#c92a21}
+  section{padding:44px 0 8px}
+  h2{font-size:27px;margin:0 0 6px;text-align:center}
+  .lede{color:var(--dim);text-align:center;max-width:620px;margin:0 auto 26px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:820px){.grid{grid-template-columns:1fr} h1{font-size:33px}}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px}
+  .card h3{margin:0 0 2px;font-size:21px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
+    padding:4px 10px;border-radius:99px;margin-bottom:12px;color:#fff}
+  .tag.easy{background:var(--green)} .tag.medium{background:var(--amber)} .tag.hard{background:var(--accent)}
+  .who{color:var(--dim);font-size:14px;margin:0 0 12px}
+  .card ul{margin:0;padding-left:19px}
+  .card li{margin:7px 0}
+  .card p{margin:0}
+  .payoff{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-weight:600}
+  footer{padding:52px 0 46px;text-align:center;color:var(--dim);font-size:14px}
+  footer .btn{margin-bottom:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">RMT<small>REAL MANAGEMENT TRAINING</small></div>
+    <h1>Your whole business day, on one board.</h1>
+    <p class="sub">RMT runs the front of house and the back of house — the daily checklist, what needs attention, and the week behind it — in one simple app your whole team can actually use.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://veko.305dade.com">See the live demo</a>
+      <a class="btn" href="#levels">The three levels</a>
+    </div>
+  </header>
+
+  <section id="levels">
+    <h2>One app. Three levels. Nobody gets left behind.</h2>
+    <p class="lede">Every team has a person who hates apps, a person who just gets on with it, and a person who wants the keys to everything. RMT meets each of them where they are — like picking a difficulty in a game.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag easy">Easy</span>
+        <h3>Guided</h3>
+        <p class="who">For new hires — and anyone who swears they are "not a phone person."</p>
+        <ul>
+          <li>A guide on every page, in plain words: what this page is, what to do first</li>
+          <li>Guardrails on the big buttons — the app checks before anything important happens</li>
+          <li>Big, high-contrast text that is easy on the eyes</li>
+        </ul>
+        <p class="payoff">The benefit: nobody can get lost, and nobody can break anything. Training time drops to almost zero.</p>
+      </div>
+      <div class="card">
+        <span class="tag medium">Medium</span>
+        <h3>Training Wheels</h3>
+        <p class="who">For the everyday team — the standard way RMT runs.</p>
+        <ul>
+          <li>The full app, with help there when you ask for it</li>
+          <li>Rails only on the big stuff — deletes, submits, money</li>
+          <li>Your own board, arranged your way</li>
+        </ul>
+        <p class="payoff">The benefit: fast for the people who work in it all day, safe where it counts.</p>
+      </div>
+      <div class="card">
+        <span class="tag hard">Hard</span>
+        <h3>Full Access</h3>
+        <p class="who">For managers and power users who know exactly what they are doing.</p>
+        <ul>
+          <li>No guardrails, no walk-throughs — everything direct</li>
+          <li>Confirmations confirm themselves; nothing slows you down</li>
+          <li>Run the business from a chat with Claude, not just the app</li>
+        </ul>
+        <p class="payoff">The benefit: the whole operation at full speed, in expert hands.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Every page earns its keep</h2>
+    <p class="lede">Not a demo with two screens — the whole operation, front of house and back of house, each page doing a real job.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>The Command board</h3>
+        <p>The manager's morning in one look: yesterday's close waiting for review, what needs attention, who's working today, and what's live right now.</p>
+      </div>
+      <div class="card">
+        <h3>The daily checklist</h3>
+        <p>Morning, mid, and closer work one shared day. The closer submits at night, the manager reviews in the morning — and the whole thing copies straight into WhatsApp.</p>
+      </div>
+      <div class="card">
+        <h3>Front Desk</h3>
+        <p>Every team member's home: their next shift, their tasks, their requests, even the countdown to payday. Personal, simple, theirs.</p>
+      </div>
+      <div class="card">
+        <h3>Schedule &amp; tasks</h3>
+        <p>The week planner with posted weeks and time-off handled in the app, plus tasks assigned to a person, a pair, or the whole team — with due times and photos.</p>
+      </div>
+      <div class="card">
+        <h3>Equipment &amp; issues</h3>
+        <p>Shift-start inspections, one machine at a time. Every issue — machine or building — is tracked from the first report to the vendor to fixed, with the stage visible to everyone.</p>
+      </div>
+      <div class="card">
+        <h3>Inventory &amp; restock</h3>
+        <p>Request, ordered, delivered, put away — with tracking numbers, expected dates, and a named person responsible for putting each delivery away. No lost boxes.</p>
+      </div>
+      <div class="card">
+        <h3>The Playbook</h3>
+        <p>Your SOPs, standards, and onboarding as PDFs — searchable down to the words inside them. Ask Claude to find the procedure and it answers from your own documents, not the internet.</p>
+      </div>
+      <div class="card">
+        <h3>Offers, events &amp; the Feed</h3>
+        <p>Promotions with live countdowns that staff acknowledge by name, a team calendar with an ideas pipeline, and a day-by-day Feed where announcements actually get seen.</p>
+      </div>
+      <div class="card">
+        <h3>Offline mode</h3>
+        <p>When the main system goes down, the business does not. Customer check-ins and sales keep running on the app, ready to settle when systems come back.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>And it molds to you</h2>
+    <p class="lede">The features do the work. These make it yours.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Skins</h3>
+        <p>Six looks — gym, clinic, salon, boutique, grocery, retail — in light or dark. One tap re-skins the whole app so it feels made for your business. Because it was.</p>
+      </div>
+      <div class="card">
+        <h3>Claude built in</h3>
+        <p>Managers can run the business from a chat, not just the app: post the schedule, check on issues, search the Playbook — every action stamped with who asked.</p>
+      </div>
+      <div class="card">
+        <h3>Your business, your words</h3>
+        <p>Your checklists, your hours, your team's names — and it runs on the phones your team already carries. Nothing new to buy, nothing new to learn beyond their level.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it starts</h2>
+    <p class="lede">Three steps, and then it runs itself.</p>
+    <div class="grid">
+      <div class="card"><h3>1. We set it up</h3><p>Your real checklists, your guides, your team — loaded in and shaped to your business.</p></div>
+      <div class="card"><h3>2. We train your team</h3><p>Each person on their own level — Guided, Training Wheels, or Full Access.</p></div>
+      <div class="card"><h3>3. It runs itself</h3><p>Day to day the app carries the routine. Support stays on call for the rest.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <a class="btn primary" href="https://veko.305dade.com">Try the live demo</a>
+    <div>RMT — Real Management Training · Miami &amp; Savannah</div>
+  </footer>
+
+</div>
+</body>
+</html>

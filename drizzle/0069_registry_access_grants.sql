@@ -1,0 +1,10 @@
+CREATE TABLE `registry_access_grants` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`gym_id` integer NOT NULL,
+	`employee_id` integer,
+	`employee_name` text DEFAULT '' NOT NULL,
+	`granted_by` text DEFAULT '' NOT NULL,
+	`created_at` integer NOT NULL,
+	FOREIGN KEY (`gym_id`) REFERENCES `gyms`(`id`) ON UPDATE no action ON DELETE no action,
+	FOREIGN KEY (`employee_id`) REFERENCES `employees`(`id`) ON UPDATE no action ON DELETE no action
+);

@@ -1,0 +1,20 @@
+CREATE TABLE `surprise_deliveries` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`gym_id` integer NOT NULL REFERENCES `gyms`(`id`),
+	`carrier` text DEFAULT '' NOT NULL,
+	`tracking_number` text DEFAULT '' NOT NULL,
+	`address_verified` integer DEFAULT 0 NOT NULL,
+	`packages` integer,
+	`package_type` text,
+	`contents_verified_outside` integer,
+	`maybe_item` text DEFAULT '' NOT NULL,
+	`received_by` text DEFAULT '' NOT NULL,
+	`received_at` integer NOT NULL,
+	`picked_by` text DEFAULT '' NOT NULL,
+	`picked_at` integer,
+	`put_away_by` text DEFAULT '' NOT NULL,
+	`put_away_at` integer,
+	`put_away_location` text DEFAULT '' NOT NULL,
+	`put_away_quantity` integer,
+	`created_at` integer NOT NULL
+);

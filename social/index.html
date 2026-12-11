@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RMT — Social</title>
+<style>
+  :root{
+    --bg:#0e0f13; --surface:rgba(255,255,255,.06); --surface2:rgba(255,255,255,.09);
+    --text:#f4f4f6; --dim:#a7abb6; --border:rgba(255,255,255,.12);
+    --accent:#e8362d; --green:#3fb96f; --amber:#e8c96a; --blue:#4f8ff7;
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f3f4f7; --surface:rgba(255,255,255,.75); --surface2:#ffffff;
+      --text:#17181c; --dim:#5c6068; --border:rgba(20,20,30,.10); }
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:1060px; margin:0 auto; padding:22px 16px 40px; }
+  .masthead{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .brand{ font-size:30px; font-weight:800; letter-spacing:.5px; }
+  .brand span{ color:var(--accent); }
+  .demo-pill{ background:var(--accent); color:#fff; font-size:11px; font-weight:700;
+    padding:3px 9px; border-radius:99px; letter-spacing:1px; }
+  .subtitle{ color:var(--dim); margin:6px 0 22px; font-size:15px; line-height:1.45; max-width:640px; }
+  h2{ font-size:13px; letter-spacing:1.6px; text-transform:uppercase; color:var(--dim);
+    margin:30px 0 12px; }
+  .grid{ display:grid; gap:14px; }
+  .grid.three{ grid-template-columns:repeat(3,1fr); }
+  @media (max-width:820px){ .grid.three{ grid-template-columns:1fr; } }
+  .card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:16px; backdrop-filter:blur(14px); }
+  .card h3{ margin:0 0 6px; font-size:16px; }
+  .meta{ color:var(--dim); font-size:13px; line-height:1.5; }
+  .chip{ display:inline-block; font-size:11px; font-weight:700; letter-spacing:.6px;
+    padding:3px 9px; border-radius:99px; margin-bottom:10px; text-transform:uppercase; }
+  .chip.ready{ background:rgba(79,143,247,.18); color:var(--blue); }
+  .chip.posted{ background:rgba(63,185,111,.18); color:var(--green); }
+  .chip.draft{ background:rgba(232,201,106,.18); color:var(--amber); }
+  .chip.platform{ background:var(--surface2); color:var(--text); border:1px solid var(--border); }
+  .caption{ font-size:14px; line-height:1.5; margin:4px 0 12px; }
+  button{ font:inherit; cursor:pointer; border-radius:12px; border:1px solid var(--border);
+    background:var(--surface2); color:var(--text); padding:9px 14px; font-weight:600; font-size:14px;
+    min-height:44px; }
+  button.primary{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.small{ min-height:38px; padding:6px 12px; font-size:13px; }
+  button.done{ background:rgba(63,185,111,.18); color:var(--green); border-color:transparent; }
+  .capture{ display:flex; gap:10px; flex-wrap:wrap; }
+  .capture input[type=text]{ flex:1 1 240px; font:inherit; font-size:16px; padding:11px 14px;
+    border-radius:12px; border:1px solid var(--border); background:var(--surface2); color:var(--text); }
+  .capture select{ font:inherit; font-size:15px; padding:11px; border-radius:12px;
+    border:1px solid var(--border); background:var(--surface2); color:var(--text); }
+  .platform-name{ font-size:17px; font-weight:700; margin-bottom:2px; }
+  .handle{ color:var(--accent); font-weight:600; font-size:14px; }
+  footer{ margin-top:36px; color:var(--dim); font-size:13px; line-height:1.6;
+    border-top:1px solid var(--border); padding-top:16px; }
+  .posted-card{ opacity:.62; }
+  .posted-card .caption{ text-decoration:line-through; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="brand">OPEN<span>CLOSE</span></div>
+    <div class="demo-pill">DEMO PAGE</div>
+  </div>
+  <p class="subtitle"><strong>Social</strong> — plan it, post it, mark it done. One board for the business's
+  posts, so a good moment on the floor never gets lost. This is a look at where Social could live in the platform.</p>
+
+  <h2>This week</h2>
+  <div class="grid three" id="week">
+    <div class="card">
+      <span class="chip platform">Instagram</span> <span class="chip ready">Ready</span>
+      <h3>Weekend hours reminder</h3>
+      <p class="caption">"We're open all weekend — Saturday 8 to 8, Sunday 8 to 6. See you out there."</p>
+      <p class="meta">Goes out: Friday 9:00 AM · Posts: Dana</p>
+      <button class="small mark">Mark posted</button>
+    </div>
+    <div class="card">
+      <span class="chip platform">Facebook</span> <span class="chip ready">Ready</span>
+      <h3>New stock just landed</h3>
+      <p class="caption">"Fresh stock hit the shelves this morning. When it's gone, it's gone — come take a look."</p>
+      <p class="meta">Goes out: Saturday 11:00 AM · Posts: Alex</p>
+      <button class="small mark">Mark posted</button>
+    </div>
+    <div class="card">
+      <span class="chip platform">Instagram</span> <span class="chip draft">Draft</span>
+      <h3>Meet the team</h3>
+      <p class="caption">"Saturday crew, ready for you. Say hi to Casey at the front counter."</p>
+      <p class="meta">Goes out: Saturday 4:00 PM · Needs: one photo · Posts: Dana</p>
+      <button class="small mark">Mark posted</button>
+    </div>
+  </div>
+
+  <h2>Ideas</h2>
+  <div class="card" style="margin-bottom:14px">
+    <div class="capture">
+      <input type="text" id="ideaText" placeholder="Saw something postable? Jot it here — one line is enough.">
+      <select id="ideaPlatform">
+        <option>Instagram</option><option>Facebook</option><option>TikTok</option>
+      </select>
+      <button class="primary" id="addIdea">Add idea</button>
+    </div>
+    <p class="meta" style="margin:10px 0 0">Anyone on the team can drop an idea. The manager turns the good ones into posts.</p>
+  </div>
+  <div class="grid three" id="ideas">
+    <div class="card">
+      <span class="chip platform">Instagram</span> <span class="chip draft">Idea</span>
+      <h3>Customer of the week</h3>
+      <p class="caption">A quick photo and one kind line. Ask first, always.</p>
+      <p class="meta">From: Casey · Needs: a willing customer</p>
+    </div>
+    <div class="card">
+      <span class="chip platform">TikTok</span> <span class="chip draft">Idea</span>
+      <h3>Morning setup, 20 seconds</h3>
+      <p class="caption">The opening walk as a fast-cut video. No talking, just the work.</p>
+      <p class="meta">From: Alex · Needs: phone on a tripod</p>
+    </div>
+    <div class="card">
+      <span class="chip platform">Facebook</span> <span class="chip draft">Idea</span>
+      <h3>One useful tip</h3>
+      <p class="caption">The owner answers the question customers ask most. Short and plain.</p>
+      <p class="meta">From: Dana · Needs: 10 quiet minutes</p>
+    </div>
+  </div>
+
+  <h2>Platforms</h2>
+  <div class="grid three">
+    <div class="card">
+      <div class="platform-name">Instagram</div>
+      <div class="handle">@yourbusiness</div>
+      <p class="meta" style="margin-top:8px">3 posts a week · Photos and short video<br>Who posts: Dana</p>
+    </div>
+    <div class="card">
+      <div class="platform-name">Facebook</div>
+      <div class="handle">Your Business</div>
+      <p class="meta" style="margin-top:8px">2 posts a week · News, hours, offers<br>Who posts: Alex</p>
+    </div>
+    <div class="card">
+      <div class="platform-name">TikTok</div>
+      <div class="handle">@yourbusiness</div>
+      <p class="meta" style="margin-top:8px">1 video a week · Behind the scenes<br>Who posts: Casey</p>
+    </div>
+  </div>
+
+  <footer>
+    RMT — Social demo. Nothing on this page is saved and nothing posts anywhere;
+    it's a stand-in so we can shape the idea first. When it grows up, it lives inside the app
+    next to the board: ideas from the floor, a week's queue, and a posted check-off.
+  </footer>
+
+</div>
+<script>
+  document.querySelectorAll('#week .mark').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = btn.closest('.card');
+      var chip = card.querySelector('.chip.ready, .chip.draft');
+      if (btn.classList.contains('done')) {
+        btn.classList.remove('done'); btn.textContent = 'Mark posted';
+        card.classList.remove('posted-card');
+        if (chip) { chip.textContent = 'Ready'; chip.className = 'chip ready'; }
+      } else {
+        btn.classList.add('done'); btn.textContent = 'Posted — nice';
+        card.classList.add('posted-card');
+        if (chip) { chip.textContent = 'Posted'; chip.className = 'chip posted'; }
+      }
+    });
+  });
+  document.getElementById('addIdea').addEventListener('click', function(){
+    var text = document.getElementById('ideaText').value.trim();
+    if (!text) return;
+    var platform = document.getElementById('ideaPlatform').value;
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = '<span class="chip platform"></span> <span class="chip draft">Idea</span><h3></h3>' +
+      '<p class="caption">Just captured — the manager will shape it into a post.</p>' +
+      '<p class="meta">From: You · Just now</p>';
+    card.querySelector('.chip.platform').textContent = platform;
+    card.querySelector('h3').textContent = text;
+    document.getElementById('ideas').prepend(card);
+    document.getElementById('ideaText').value = '';
+  });
+</script>
+<script src="./theme-selector.js?v=3" defer></script>
+</body>
+</html>

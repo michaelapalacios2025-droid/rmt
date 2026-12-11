@@ -1,0 +1,20 @@
+CREATE TABLE `machine_issues` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`gym_id` integer NOT NULL REFERENCES `gyms`(`id`),
+	`equipment_id` integer REFERENCES `equipment`(`id`),
+	`machine_ref` text NOT NULL,
+	`condition` text NOT NULL,
+	`photo_blob_key` text,
+	`urgency` integer,
+	`reported_by` text NOT NULL DEFAULT '',
+	`status` text DEFAULT 'open' NOT NULL,
+	`review_status` text DEFAULT 'not_started' NOT NULL,
+	`estimated_fix_date` text,
+	`vendor_scheduled_date` text,
+	`fix_cost_cents` integer,
+	`review_by` text NOT NULL DEFAULT '',
+	`review_updated_at` integer,
+	`resolved_by` text NOT NULL DEFAULT '',
+	`resolved_at` integer,
+	`created_at` integer NOT NULL
+);
