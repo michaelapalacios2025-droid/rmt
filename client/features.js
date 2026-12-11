@@ -128,11 +128,65 @@
     }
   }
 
+  // ---- Demo seats: sit as any demo person from the sign-in screen ----
+  function injectSeats() {
+    if (document.getElementById("oc-seats")) return;
+    var myId = null;
+    try { myId = localStorage.getItem("elev8tion-my-employee-id"); } catch (e) {}
+    if (myId) return;
+    var door = null;
+    document.querySelectorAll("button").forEach(function (b) {
+      if (/sign in as admin/i.test(b.textContent || "")) door = b;
+    });
+    if (!door || !door.parentElement) return;
+    var panel = document.createElement("div");
+    panel.id = "oc-seats";
+    panel.style.cssText =
+      "margin:14px auto 0;max-width:340px;padding:14px;border:1px solid var(--border, rgba(128,128,128,.35));" +
+      "border-radius:14px;background:var(--surface, #fff);color:var(--text, #111);text-align:left";
+    panel.innerHTML =
+      '<div style="font-weight:700;margin-bottom:2px">Demo seats</div>' +
+      '<div style="font-size:12px;color:var(--dim, #777);margin-bottom:10px">Sit as any demo person — everything you do is stamped with their name. Sign out to switch seats.</div>' +
+      '<div class="oc-seat-list" style="display:flex;flex-direction:column;gap:6px"></div>';
+    door.parentElement.appendChild(panel);
+    fetch("/api/demo-people")
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var list = panel.querySelector(".oc-seat-list");
+        (j.people || []).forEach(function (p) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.style.cssText =
+            "display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;" +
+            "border:1px solid var(--border, rgba(128,128,128,.35));border-radius:10px;background:transparent;" +
+            "color:inherit;cursor:pointer;font:inherit;text-align:left";
+          var n = document.createElement("span");
+          n.style.fontWeight = "600";
+          n.textContent = p.name;
+          var r = document.createElement("span");
+          r.style.cssText = "font-size:12px;color:var(--dim, #777)";
+          r.textContent = p.role || "Crew";
+          b.appendChild(n);
+          b.appendChild(r);
+          b.addEventListener("click", function () {
+            try {
+              localStorage.setItem("elev8tion-my-employee-id", String(p.id));
+              localStorage.removeItem("elev8tion-google-link-request");
+            } catch (e) {}
+            location.reload();
+          });
+          list.appendChild(b);
+        });
+      })
+      .catch(function () {});
+  }
+
   function tick() {
     if (!document.body) return;
     applyWhatsapp();
     injectToggle();
     hideAccentPicker();
+    injectSeats();
   }
   document.addEventListener("DOMContentLoaded", function () { fetchState(); tick(); });
   fetchState();

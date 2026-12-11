@@ -233,6 +233,19 @@ async function setFeatureFlag(key: string, on: boolean): Promise<void> {
       return json({ results: await playbookSearch(q) });
     }
 
+    if (req.method === "GET" && path === "/api/demo-people") {
+      const rows = await sqlClient.execute(
+        "SELECT id, name, role FROM employees WHERE gym_id = 1 AND active = 1 ORDER BY id",
+      );
+      return json({
+        people: rows.rows.map((r: any) => ({
+          id: Number(r.id),
+          name: String(r.name),
+          role: String(r.role),
+        })),
+      });
+    }
+
     if (req.method === "GET" && path === "/api/features") {
       return json({ whatsapp: await getFeatureFlag("whatsapp") });
     }
