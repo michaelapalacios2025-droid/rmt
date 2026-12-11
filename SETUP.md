@@ -46,6 +46,12 @@ inside the app so you can form your own opinion.
   merges the proposal. Then the demo updates itself in about two minutes.
 - Nothing you do on your own copy can break the live demo. Experiment
   without worry.
+- **If a git push ever says "Permission denied":** it means SSH couldn't
+  find the key — your access is fine. Tell your Muse: _"check
+  `ssh -T git@github.com` and make sure my key is where SSH looks."_ It
+  knows the fix (Michael's Muse hit the same thing and sorted it).
+  Day to day you'll mostly work through the GitHub connector anyway,
+  which doesn't use SSH at all.
 
 ## 5. Simmer
 
