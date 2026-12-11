@@ -193,12 +193,43 @@
       .catch(function () {});
   }
 
+  // ---- Header logo + Command Center rename ----
+  function injectLogo() {
+    if (document.getElementById("oc-logo")) return;
+    var head = document.querySelector("header.masthead");
+    if (!head) return;
+    var row = head.querySelector(":scope > div");
+    if (!row) return;
+    var img = document.createElement("img");
+    img.id = "oc-logo";
+    img.src = "/trx-logo.webp";
+    img.alt = "TRX";
+    img.style.cssText =
+      "height:30px;width:auto;flex:none;border-radius:6px;margin:0 2px 0 6px;align-self:center;";
+    row.insertBefore(img, row.firstChild);
+  }
+
+  function renameCommand() {
+    var btns = document.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      var walker = document.createTreeWalker(btns[i], NodeFilter.SHOW_TEXT);
+      var n;
+      while ((n = walker.nextNode())) {
+        if (n.nodeValue && n.nodeValue.trim() === "Command") {
+          n.nodeValue = n.nodeValue.replace("Command", "Command Center");
+        }
+      }
+    }
+  }
+
   function tick() {
     if (!document.body) return;
     applyWhatsapp();
     injectToggle();
     hideAccentPicker();
     injectSeats();
+    injectLogo();
+    renameCommand();
   }
   document.addEventListener("DOMContentLoaded", function () { fetchState(); tick(); });
   fetchState();
