@@ -17481,6 +17481,25 @@ var Actions = {
       return { employeeId: admin.id };
     }
   }),
+  signInAsDemoPerson: defineAction({
+    description: "DEMO ONLY \u2014 signs in as the demo roster person picked in the Demo seats panel, leaving the same sign-in stamp the testing door leaves, so each teammate can sit as their own demo person.",
+    request: object({
+      gymId: number2().int().positive(),
+      employeeId: number2().int().positive()
+    }),
+    response: object({ employeeId: number2().int().positive() }),
+    async handler(ctx, args) {
+      const db = ctx.db();
+      const rows = await db.select().from(employees).where(and(eq(employees.gymId, args.gymId), eq(employees.id, args.employeeId), eq(employees.active, 1)));
+      const emp = rows[0];
+      if (!emp) {
+        throw new Error("That demo person is not on this roster.");
+      }
+      await stampGoogleSignIn(ctx, args.gymId, emp);
+      ctx.invalidateQueries();
+      return { employeeId: emp.id };
+    }
+  }),
   getGoogleLinkRequest: defineAction({
     description: "Reads one Google link request by id \u2014 the gate's waiting screens use it to show the signed-in Google account, the roster name picked, and where the request stands (pending, approved, denied, and who decided).",
     request: object({ requestId: number2().int().positive() }),

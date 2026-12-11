@@ -169,11 +169,23 @@
           b.appendChild(n);
           b.appendChild(r);
           b.addEventListener("click", function () {
-            try {
-              localStorage.setItem("elev8tion-my-employee-id", String(p.id));
-              localStorage.removeItem("elev8tion-google-link-request");
-            } catch (e) {}
-            location.reload();
+            var done = function () {
+              try {
+                localStorage.setItem("elev8tion-my-employee-id", String(p.id));
+                localStorage.removeItem("elev8tion-google-link-request");
+              } catch (e) {}
+              location.reload();
+            };
+            // Leave the app's sign-in stamp for this person first (the same
+            // stamp the testing door leaves), then seat them locally.
+            fetch("/actions", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({
+                action: "signInAsDemoPerson",
+                args: { gymId: 1, employeeId: p.id },
+              }),
+            }).then(done).catch(done);
           });
           list.appendChild(b);
         });
